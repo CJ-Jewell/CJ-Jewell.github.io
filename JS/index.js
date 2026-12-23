@@ -8,7 +8,7 @@
 
     function hide() {
         var el = document.querySelector(".preloader");
-        if (!el) return;
+        if (!el || el.classList.contains("is-done")) return;
         if (seen) { el.remove(); return; }
         var wait = Math.max(0, MIN_MS - (Date.now() - start));
         setTimeout(function () {
@@ -24,5 +24,7 @@
         hide();
     } else {
         window.addEventListener("load", hide);
+        // Never wait on slow fonts or images for more than 2.5 seconds
+        setTimeout(hide, 2500);
     }
 })();

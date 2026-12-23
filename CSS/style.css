@@ -309,6 +309,15 @@ footer p:last-child {
     transition: opacity 0.35s ease;
 }
 
+/* Safety net. If the script never runs, the loader still fades out. */
+.preloader {
+    animation: preloader-out 0.4s ease 3s forwards;
+}
+
+@keyframes preloader-out {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
 .preloader.is-done {
     opacity: 0;
     pointer-events: none;
